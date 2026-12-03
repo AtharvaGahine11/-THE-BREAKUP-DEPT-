@@ -1,0 +1,61 @@
+:root {
+  /* Authoritative Palette (Section 6.1) */
+  --burgundy-deep: #380d1c;
+  --cherry-dark: #65152c;
+  --rose-pink: #e88ba5;
+  --blush-pink: #f5c6d2;
+  --cream: #fff3ed;
+  --charcoal: #171116;
+  --ink-muted: rgba(255, 243, 237, 0.68);
+
+  /* Accessible Light-Surface Ink Pairings (WCAG AA+) */
+  --ink-on-light: #171116;
+  --ink-on-light-muted: rgba(23, 17, 22, 0.74);
+  --accent-on-light: #65152c;
+
+  /* Surfaces & Borders */
+  --surface-dark: var(--burgundy-deep);
+  --surface-charcoal: var(--charcoal);
+  --surface-card-dark: rgba(101, 21, 44, 0.42);
+  --surface-glass: rgba(56, 13, 28, 0.72);
+  --surface-light: var(--cream);
+  --surface-blush: var(--blush-pink);
+  --border-on-dark: rgba(255, 243, 237, 0.16);
+  --border-on-light: rgba(56, 13, 28, 0.16);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-quote: 'Cormorant Garamond', Georgia, serif;
+
+  /* 8px Base Grid */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-9: 72px;
+  --space-12: 96px;
+  --space-15: 120px;
+
+  /* Layout */
+  --max-width: 1200px;
+  --reading-width: 640px;
+  --nav-height: 72px;
+
+  /* Radii & Focus */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --focus-ring: 2px solid var(--rose-pink);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-nav: 50;
+  --z-modal: 80;
+  --z-toast: 100;
+}

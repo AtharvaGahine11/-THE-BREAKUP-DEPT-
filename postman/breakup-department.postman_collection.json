@@ -1,0 +1,334 @@
+{
+  "info": {
+    "name": "THE BREAKUP DEPARTMENT API",
+    "_postman_id": "b7c4a1e0-8d39-4a12-9e50-112233445566",
+    "description": "API smoke and verification collection for THE BREAKUP DEPARTMENT™ (Express 4 + MongoDB).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "interviewId", "value": "" },
+    { "key": "reportCode", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('token', json.data.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"Postman Candidate\",\n  \"email\": \"postman.candidate@example.test\",\n  \"password\": \"TestUser123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "POST Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('token', json.data.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"qa.user1@example.test\",\n  \"password\": \"TestUser123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "GET Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "POST Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Questions & Interviews",
+      "item": [
+        {
+          "name": "GET Quick Questions (Public, No Weights)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/questions?mode=quick"
+          }
+        },
+        {
+          "name": "POST Start Quick Interview",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.interviewId) { pm.collectionVariables.set('interviewId', json.data.interviewId); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"mode\": \"quick\"\n}" },
+            "url": "{{baseUrl}}/interviews"
+          }
+        },
+        {
+          "name": "GET Interview State",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/interviews/{{interviewId}}"
+          }
+        },
+        {
+          "name": "PUT Save Answer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"selectedKey\": \"A\"\n}" },
+            "url": "{{baseUrl}}/interviews/{{interviewId}}/answers/COM-001"
+          }
+        },
+        {
+          "name": "POST Submit Interview",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.reportCode) { pm.collectionVariables.set('reportCode', json.data.reportCode); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/interviews/{{interviewId}}/submit"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports & Community",
+      "item": [
+        {
+          "name": "GET Report by Code",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/reports/{{reportCode}}"
+          }
+        },
+        {
+          "name": "PATCH Toggle Report Visibility",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"visibility\": \"public_anonymous\"\n}" },
+            "url": "{{baseUrl}}/reports/{{reportCode}}/visibility"
+          }
+        },
+        {
+          "name": "GET Hall of Fame",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/hall-of-fame?sort=votes&period=all&page=1"
+          }
+        },
+        {
+          "name": "GET Leaderboard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/leaderboard?category=most_voted"
+          }
+        },
+        {
+          "name": "POST Upvote Report",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/reports/{{reportCode}}/votes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account & Achievements",
+      "item": [
+        {
+          "name": "GET Dashboard Overview",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/users/me/dashboard"
+          }
+        },
+        {
+          "name": "GET Interview History",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/interviews?page=1&limit=10"
+          }
+        },
+        {
+          "name": "GET Achievements (6 Badges)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/achievements"
+          }
+        },
+        {
+          "name": "PATCH Update Profile & Preferences",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"HR Alumnus\",\n  \"visibilityDefault\": \"private\",\n  \"prefs\": { \"soundEnabled\": false, \"reducedMotion\": false }\n}"
+            },
+            "url": "{{baseUrl}}/users/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Console (Role Required)",
+      "item": [
+        {
+          "name": "POST Admin Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('adminToken', json.data.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"qa.admin@example.test\",\n  \"password\": \"TestAdmin123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "GET Admin Aggregate Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/stats"
+          }
+        },
+        {
+          "name": "GET Admin Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/users?page=1&limit=15"
+          }
+        },
+        {
+          "name": "GET Admin Questions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/questions?page=1&limit=15"
+          }
+        },
+        {
+          "name": "GET Admin Classification Matrices",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/classifications"
+          }
+        },
+        {
+          "name": "GET Admin Moderation Flags",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/flags?status=open"
+          }
+        }
+      ]
+    }
+  ]
+}

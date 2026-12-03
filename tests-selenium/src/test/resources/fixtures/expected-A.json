@@ -1,0 +1,14 @@
+{
+  "scores": {
+    "communication": 55,
+    "loyalty": 88,
+    "effort": 71,
+    "drama": 44,
+    "commitment": 67,
+    "overall": 66
+  },
+  "classificationCode": "PROFESSIONAL_OVERTHINKER",
+  "classificationLabel": "Professional Overthinker",
+  "verdictCode": "PERFORMANCE_REVIEW",
+  "verdictText": "Performance review pending. Strong potential noted."
+}

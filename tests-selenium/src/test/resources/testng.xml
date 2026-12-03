@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Breakup Department STQA Suite" verbose="1">
+  <test name="STQA End-to-End Tests">
+    <classes>
+      <class name="tests.TC01_RegistrationLoginTest" />
+      <class name="tests.TC02_InterviewNavigationTest" />
+      <class name="tests.TC03_ScoreCalculationTest" />
+      <class name="tests.TC04_ExitReportTest" />
+      <class name="tests.TC05_VotingLeaderboardTest" />
+    </classes>
+  </test>
+</suite>

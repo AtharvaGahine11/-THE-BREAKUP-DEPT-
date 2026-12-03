@@ -1,0 +1,19 @@
+{
+  "name": "breakup-department",
+  "version": "0.1.0",
+  "private": true,
+  "description": "THE BREAKUP DEPARTMENT - Relationship Exit Interview Web Application and STQA Project",
+  "scripts": {
+    "dev": "concurrently -n server,client -c magenta,cyan \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "seed": "node scripts/seed.js",
+    "test:server": "npm --prefix server test",
+    "test:all": "bash scripts/run-all-tests.sh",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

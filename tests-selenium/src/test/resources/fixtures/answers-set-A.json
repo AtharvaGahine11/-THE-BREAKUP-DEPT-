@@ -1,0 +1,20 @@
+{
+  "mode": "quick",
+  "answers": [
+    { "code": "COM-001", "selectedKey": "C" },
+    { "code": "COM-002", "selectedKey": "B" },
+    { "code": "COM-003", "selectedKey": "B" },
+    { "code": "TRU-001", "selectedKey": "B" },
+    { "code": "TRU-002", "selectedKey": "B" },
+    { "code": "TRU-003", "selectedKey": "A" },
+    { "code": "EFF-001", "selectedKey": "B" },
+    { "code": "EFF-002", "selectedKey": "C" },
+    { "code": "EFF-003", "selectedKey": "A" },
+    { "code": "DRA-001", "selectedKey": "C" },
+    { "code": "DRA-002", "selectedKey": "C" },
+    { "code": "DRA-003", "selectedKey": "A" },
+    { "code": "CMT-001", "selectedKey": "B" },
+    { "code": "CMT-002", "selectedKey": "C" },
+    { "code": "CMT-003", "selectedKey": "A" }
+  ]
+}

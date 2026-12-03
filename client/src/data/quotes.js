@@ -1,0 +1,138 @@
+export const QUOTES = [
+  {
+    id: 'q-01',
+    text: 'We need to talk. Your relationship performance review is overdue.',
+    category: 'HR Memos',
+    memoCode: 'MEMO-001',
+  },
+  {
+    id: 'q-02',
+    text: 'Some people deserve flowers. Some deserve an HR investigation.',
+    category: 'Drama Control',
+    memoCode: 'MEMO-002',
+  },
+  {
+    id: 'q-03',
+    text: 'Love is blind. HR is not.',
+    category: 'Trust & Loyalty',
+    memoCode: 'MEMO-003',
+  },
+  {
+    id: 'q-04',
+    text: 'You were emotionally available, but apparently only during office hours.',
+    category: 'Communication',
+    memoCode: 'MEMO-004',
+  },
+  {
+    id: 'q-05',
+    text: 'Your communication skills have been placed under review.',
+    category: 'Communication',
+    memoCode: 'MEMO-005',
+  },
+  {
+    id: 'q-06',
+    text: 'Leaving someone on read for three business days requires a formal calendar invite.',
+    category: 'Communication',
+    memoCode: 'MEMO-006',
+  },
+  {
+    id: 'q-07',
+    text: 'Replying "Okay." with a full stop has been escalated to the Drama Department.',
+    category: 'Drama Control',
+    memoCode: 'MEMO-007',
+  },
+  {
+    id: 'q-08',
+    text: 'Our plans lived peacefully in the group chat and never reached reality.',
+    category: 'Effort',
+    memoCode: 'MEMO-008',
+  },
+  {
+    id: 'q-09',
+    text: 'Mixed signals do not count as a strategic communication framework.',
+    category: 'Communication',
+    memoCode: 'MEMO-009',
+  },
+  {
+    id: 'q-10',
+    text: 'You promised consistency and delivered seasonal availability.',
+    category: 'Commitment',
+    memoCode: 'MEMO-010',
+  },
+  {
+    id: 'q-11',
+    text: 'Overthinking the punctuation of a four-word text is not billable overtime.',
+    category: 'Drama Control',
+    memoCode: 'MEMO-011',
+  },
+  {
+    id: 'q-12',
+    text: 'Trust is built in small moments, not in vague Tuesday promises.',
+    category: 'Trust & Loyalty',
+    memoCode: 'MEMO-012',
+  },
+  {
+    id: 'q-13',
+    text: 'Saying "I am fine" in uppercase italics voids your emotional warranty.',
+    category: 'Drama Control',
+    memoCode: 'MEMO-013',
+  },
+  {
+    id: 'q-14',
+    text: 'Showing up on time to a coffee date counts as exceeding baseline effort.',
+    category: 'Effort',
+    memoCode: 'MEMO-014',
+  },
+  {
+    id: 'q-15',
+    text: 'You treated commitment like a free trial with a reminder set for day six.',
+    category: 'Commitment',
+    memoCode: 'MEMO-015',
+  },
+  {
+    id: 'q-16',
+    text: 'No, your horoscope does not qualify as an excused absence from accountability.',
+    category: 'HR Memos',
+    memoCode: 'MEMO-016',
+  },
+  {
+    id: 'q-17',
+    text: 'Remembering how someone takes their tea is basic onboarding, not heroism.',
+    category: 'Effort',
+    memoCode: 'MEMO-017',
+  },
+  {
+    id: 'q-18',
+    text: 'Silence during an argument is only peaceful when both people agreed to a break.',
+    category: 'Communication',
+    memoCode: 'MEMO-018',
+  },
+  {
+    id: 'q-19',
+    text: 'Keeping your word when nobody is watching passes the annual loyalty audit.',
+    category: 'Trust & Loyalty',
+    memoCode: 'MEMO-019',
+  },
+  {
+    id: 'q-20',
+    text: 'A relationship without follow-through is just a very flattering slide deck.',
+    category: 'Commitment',
+    memoCode: 'MEMO-020',
+  },
+  {
+    id: 'q-21',
+    text: 'Please return your shared hoodie and your spare charger to Reception.',
+    category: 'HR Memos',
+    memoCode: 'MEMO-021',
+  },
+];
+
+export const QUOTE_CATEGORIES = [
+  'All',
+  'Communication',
+  'Trust & Loyalty',
+  'Effort',
+  'Drama Control',
+  'Commitment',
+  'HR Memos',
+];

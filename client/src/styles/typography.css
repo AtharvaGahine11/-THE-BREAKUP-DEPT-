@@ -1,0 +1,64 @@
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(16px, 0.25vw + 15.5px, 17px);
+  line-height: 1.65;
+  color: var(--cream);
+  background-color: var(--burgundy-deep);
+}
+
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(56px, 6.4vw + 30px, 128px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+h1,
+.type-h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(40px, 2.8vw + 29px, 72px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+h2,
+.type-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(32px, 1.4vw + 26px, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+h3,
+.type-h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(20px, 0.35vw + 18.6px, 24px);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.type-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(12px, 0.1vw + 11.6px, 13px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.type-quote {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(26px, 0.9vw + 22.5px, 36px);
+  line-height: 1.32;
+  margin: 0;
+}

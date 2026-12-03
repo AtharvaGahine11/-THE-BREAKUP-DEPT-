@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+client/dist/
+client/build/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+.DS_Store
+
+# Test artifacts & reports
+coverage/
+server/coverage/
+client/tests/cypress/screenshots/
+client/tests/cypress/videos/
+tests-selenium/target/
+tests-selenium/test-output/
+tmp/
